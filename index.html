@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTA 6 Platin- & 100-%-Tracker – Vice Got a Price!</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-base: #0f111a;
+      --bg-surface: #171a26;
+      --bg-surface-hover: #1e2233;
+      --bg-elevated: #23283b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-pink: #ff2e93;
+      --accent-pink-soft: rgba(255, 46, 147, 0.15);
+      --accent-cyan: #00e5ff;
+      --accent-cyan-soft: rgba(0, 229, 255, 0.14);
+      --accent-gold: #ffd166;
+      --accent-gold-soft: rgba(255, 209, 102, 0.15);
+      --accent-silver: #cbd5e1;
+      --accent-silver-soft: rgba(203, 213, 225, 0.14);
+      --accent-bronze: #d97706;
+      --accent-bronze-soft: rgba(217, 119, 6, 0.16);
+      --accent-green: #10b981;
+      --accent-green-soft: rgba(16, 185, 129, 0.15);
+      --accent-danger: #ef4444;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(255, 46, 147, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 4%, rgba(0, 229, 255, 0.08), transparent 36%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       LAYOUT & HEADER
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .app-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-pink), #7c3aed 55%, var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(255, 46, 147, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .platinum-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.35s ease;
+    }
+
+    .platinum-badge.unlocked {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(255, 46, 147, 0.25));
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.45), 0 0 8px rgba(255, 46, 147, 0.35);
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(0, 229, 255, 0.4); }
+      50% { box-shadow: 0 0 24px rgba(255, 46, 147, 0.65); }
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      min-height: 38px;
+    }
+
+    .btn:hover {
+      background: #2b3149;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-pink), #d91b77);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ff47a1, #e62281);
+      border-color: transparent;
+    }
+
+    .btn-cyan {
+      background: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.35);
+      color: var(--accent-cyan);
+    }
+
+    .btn-cyan:hover {
+      background: rgba(0, 229, 255, 0.2);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    /* Progress Grid */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .progress-card {
+      background: rgba(15, 17, 26, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-stats {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .progress-stats.pink {
+      color: var(--accent-pink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.platin {
+      background: linear-gradient(90deg, var(--accent-pink), #a855f7, var(--accent-cyan));
+    }
+
+    .progress-fill.ingame {
+      background: linear-gradient(90deg, #f59e0b, var(--accent-gold), var(--accent-green));
+    }
+
+    /* ==========================================================================
+       NAVIGATION & CONTROLS
+       ========================================================================== */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 150px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-elevated);
+      color: #ffffff;
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-count {
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--accent-pink-soft);
+      color: var(--accent-pink);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .filter-group {
+      display: flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       SECTIONS & CARDS
+       ========================================================================== */
+    .section-block {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .item-card.completed {
+      background: rgba(16, 185, 129, 0.06);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .item-card.completed .item-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    /* Custom Checkbox */
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: rgba(15, 17, 26, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+      color: transparent;
+    }
+
+    .check-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .check-btn.checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #062118;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .item-orig {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .item-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .item-warning {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* Tags & Trophy Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-platin { background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 46, 147, 0.22)); color: #fff; border: 1px solid rgba(0, 229, 255, 0.5); }
+    .tag-gold { background: var(--accent-gold-soft); color: var(--accent-gold); border: 1px solid rgba(255, 209, 102, 0.35); }
+    .tag-silver { background: var(--accent-silver-soft); color: var(--accent-silver); border: 1px solid rgba(203, 213, 225, 0.3); }
+    .tag-bronze { background: var(--accent-bronze-soft); color: #f59e0b; border: 1px solid rgba(217, 119, 6, 0.35); }
+
+    .tag-story { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; }
+    .tag-auto { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+    .tag-extra { background: var(--accent-pink-soft); color: #ff6cb2; }
+
+    /* Counter Controls */
+    .counter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .counter-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 17, 26, 0.65);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cnt-btn {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .cnt-btn:hover {
+      background: #2f3652;
+    }
+
+    .cnt-input {
+      width: 78px;
+      height: 32px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .cnt-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .cnt-target {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-left: 2px;
+    }
+
+    .mini-bar-wrap {
+      flex: 1 1 120px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 80px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Expandable Details Panel & Sub-Checklist */
+    .details-toggle {
+      margin-top: 8px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .details-toggle:hover {
+      background: rgba(0, 229, 255, 0.15);
+    }
+
+    .details-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: rgba(15, 17, 26, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+    }
+
+    .details-panel.open {
+      display: block;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sub-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease;
+    }
+
+    .sub-check-item:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .sub-check-item.done {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
+    .set-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+      margin: 8px 0 12px;
+      list-style: none;
+    }
+
+    .set-list li {
+      padding: 5px 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .skip-box {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       ROADMAP TAB
+       ========================================================================== */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card ul, .info-card ol {
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .info-card li {
+      margin-bottom: 8px;
+    }
+
+    .info-card li strong {
+      color: var(--text-primary);
+    }
+
+    .highlight-box-gold {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .highlight-box-pink {
+      border-left: 4px solid var(--accent-pink);
+    }
+
+    .highlight-box-cyan {
+      border-left: 4px solid var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       MODAL & TOAST
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .json-area {
+      width: 100%;
+      height: 150px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--accent-cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 10px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 40px);
+    }
+
+    .toast {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .container { padding: 10px; }
+      .app-header { padding: 14px; }
+      .brand h1 { font-size: 1.2rem; }
+      .tab-btn { min-width: 46%; font-size: 0.82rem; padding: 10px 8px; }
+      .item-card { padding: 12px; }
+      .utility-actions { width: 100%; }
+      .utility-actions .btn { flex: 1 1 auto; font-size: 0.78rem; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </div>
+          <div>
+            <h1>GTA 6 Platin-Tracker</h1>
+            <div class="brand-sub">
+              <span>Grand Theft Auto VI (PS5)</span>
+              <span id="platinumBadge" class="platinum-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                Vice Got a Price!
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="utility-actions">
+          <button class="btn btn-cyan" id="btnStoryComplete" title="Hakt alle 12 Story-Trophäen und Punkt 1 (Hauptstory) ab">
+            Story abhaken
+          </button>
+          <button class="btn" id="btnBackup">
+            Speichern / Export
+          </button>
+          <button class="btn btn-danger" id="btnReset">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE PROGRESS BARS -->
+      <div class="progress-grid">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span class="progress-title">Platin-Fortschritt (Vice Got a Price!)</span>
+            <span class="progress-stats pink" id="platinStatsText">0 / 54 Trophäen (0 %)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill platin" id="platinProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-header">
+            <span class="progress-title">Ingame 100 % („A Long Road“)</span>
+            <span class="progress-stats" id="ingameStatsText">0 / 35 Punkte (0 %)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ingame" id="ingameProgressBar"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-bar" role="tablist">
+      <button class="tab-btn active" data-tab="ingame" role="tab">
+        100 % Checkliste <span class="tab-count" id="tabCountIngame">0/35</span>
+      </button>
+      <button class="tab-btn" data-tab="extras" role="tab">
+        Platin-Extras <span class="tab-count" id="tabCountExtras">0/29</span>
+      </button>
+      <button class="tab-btn" data-tab="all" role="tab">
+        Alle 55 Trophäen <span class="tab-count" id="tabCountAll">0/55</span>
+      </button>
+      <button class="tab-btn" data-tab="roadmap" role="tab">
+        Roadmap & Tipps
+      </button>
+    </nav>
+
+    <!-- SEARCH & FILTER -->
+    <div class="controls-bar" id="controlsBar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Suche nach Aufgabe, Trophäe, englischem Titel oder Tipp...">
+      </div>
+      <div class="filter-group" role="group" aria-label="Status Filter">
+        <button class="filter-btn active" data-filter="all">Alle</button>
+        <button class="filter-btn" data-filter="open">Offen</button>
+        <button class="filter-btn" data-filter="done">Erledigt</button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="appContent"></main>
+  </div>
+
+  <!-- BACKUP / IMPORT MODAL -->
+  <div class="modal-overlay" id="backupModal">
+    <div class="modal-box">
+      <div class="modal-title">Fortschritt sichern & übertragen (JSON)</div>
+      <p class="modal-text">Dein Stand wird automatisch in diesem Browser gespeichert. Kopiere diesen Code als Backup oder füge einen gespeicherten Code ein, um deinen Fortschritt auf ein anderes Gerät zu übertragen.</p>
+      <textarea id="jsonArea" class="json-area" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="btnCopyJson">Code kopieren</button>
+        <button class="btn btn-primary" id="btnImportJson">Code importieren</button>
+        <button class="btn" id="btnCloseBackup">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-overlay" id="resetModal">
+    <div class="modal-box">
+      <div class="modal-title">Kompletten Fortschritt zurücksetzen?</div>
+      <p class="modal-text">Alle abgehakten 100-%-Punkte, Zähler und Trophäen werden unwiderruflich auf 0 zurückgesetzt. Tipp: Erstelle vorher ein Backup über „Speichern / Export“.</p>
+      <div class="modal-actions">
+        <button class="btn" id="btnCancelReset">Abbrechen</button>
+        <button class="btn btn-danger" id="btnConfirmReset">Ja, alles zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'gta6_platin_tracker_v1';
+
+      /* ==========================================================================
+         STATIC DATA: 35 INGAME 100% CHECKLIST ITEMS
+         ========================================================================== */
+      const INGAME_ITEMS = [
+        // Gruppe A: Story & Aufgaben (12 Punkte)
+        { id: 'c1', num: 1, group: 'A', title: 'Hauptstory abschließen', target: 91, totalInfo: '91 Hauptmissionen', step: 1, bigStep: 5, unit: 'Missionen', tip: 'Schaltet nach den Credits die Ingame-100-%-Übersicht frei (Fortschritt > Statistiken > 100 %). Verknüpft mit allen 12 Story-Trophäen.' },
+        { id: 'c2', num: 2, group: 'A', title: 'Optionale Aufgaben', target: 100, totalInfo: '100 von über 200', step: 1, bigStep: 5, unit: 'Aufgaben', tip: 'Lila Symbole / schwarze Symbole mit pinken Buchstaben. Lieferungen für Moses & Randy, Katzenlabore, Meditationen und Cals Angel-Challenges zählen mit.' },
+        { id: 'c3', num: 3, group: 'A', title: 'Bandenoperationen (Gang Operations)', target: 39, totalInfo: '39 von 39', step: 1, bigStep: 5, unit: 'Ops', tip: 'Alle wichtigen Wertgegenstände plündern. Nur 19 sind auf der Karte markiert, 20 müssen selbst gefunden werden. Verknüpft: „Schädlingsbekämpfung“.' },
+        { id: 'c4', num: 4, group: 'A', title: 'Banküberfälle (Bank Jobs)', target: 22, totalInfo: '22 von 22', step: 1, bigStep: 5, unit: 'Banken', tip: 'Ab Kapitel 3 nach „Kreditwürdigkeit“. Kleine Banken: Kasse + Safe; große Banken: zusätzlich Tresorraum.' },
+        { id: 'c5', num: 5, group: 'A', title: 'Kreditladen-Überfälle (Payday Loan Jobs)', target: 7, totalInfo: '7 von 7', step: 1, bigStep: 0, unit: 'Läden', tip: 'Ab Kapitel 3 nach „Kreditwürdigkeit“. Bargeld am Schalter + Safe im Hinterzimmer mitnehmen und fliehen.' },
+        { id: 'c6', num: 6, group: 'A', title: 'Smash \'n\' Grabs', target: 34, totalInfo: '34 Geschäfte', step: 1, bigStep: 5, unit: 'Geschäfte', tip: 'Pfandleihen nach „Kaffeepause“, Juweliere nach Yasmanis Juwelier-Jobs. Unbedingt auch den Safe im Hinterzimmer plündern, nicht nur Vitrinen!' },
+        { id: 'c7', num: 7, group: 'A', title: 'Ladenüberfälle (Stick Ups)', target: 50, totalInfo: '50 von 91', step: 1, bigStep: 5, unit: 'Läden', tip: '50 verschiedene Convenience-Stores, Fast-Food- & Spirituosenläden. Kassen leeren, Alarm ausschalten & ggf. Safe knacken. Am besten nebenbei beim Sammeln miterledigen.' },
+        { id: 'c8', num: 8, group: 'A', title: 'Drogen verhehlt (Narcotics Fenced)', target: 100000, totalInfo: '100.000 $', step: 10000, bigStep: 25000, isCurrency: true, tip: 'Drogen aus Gang Operations und Kokain-Flamingos an beliebigen Hehler verkaufen.' },
+        { id: 'c9', num: 9, group: 'A', title: 'Schmuck verhehlt (Jewelry Fenced)', target: 100000, totalInfo: '100.000 $', step: 10000, bigStep: 25000, isCurrency: true, tip: 'Schmuck aus Smash \'n\' Grabs an beliebigen Hehler verkaufen.' },
+        { id: 'c10', num: 10, group: 'A', title: 'Markierte Scheine gewaschen (Marked Bills Fenced)', target: 250000, totalInfo: '250.000 $', step: 25000, bigStep: 50000, isCurrency: true, tip: 'Aus Banken & Payday Loans mit dem Dye Pack Jammer waschen. Ein großer Tresor zahlt bis zu 205.000 $. Verknüpft: „Kleinvieh macht auch Mist“.' },
+        { id: 'c11', num: 11, group: 'A', title: 'Tresorräume geknackt (Vaults Hit)', target: 8, totalInfo: '8 von 8', step: 1, bigStep: 0, unit: 'Tresore', tip: 'Ab Kapitel 4 nach optionaler Mission „That\'s Where the Money Is...“. Yasmani verkauft Tipps für 10.000 $. Ab 5 Stück: „Maximale Abhebung“.' },
+        { id: 'c12', num: 12, group: 'A', title: 'Fahrzeuge verhehlt (Vehicles Fenced)', target: 200000, totalInfo: '200.000 $', step: 20000, bigStep: 50000, isCurrency: true, tip: 'Über Moses, Pay \'n\' Spray (Standard-Tracker) und Randys Wunschliste (zahlt am meisten).' },
+
+        // Gruppe B: Erkundung & Aktivitäten (20 Punkte)
+        { id: 'c13', num: 13, group: 'B', title: 'Kenton-Sets', target: 5, totalInfo: '5 von 7', step: 1, bigStep: 0, unit: 'Sets', tip: 'Tauchstellen in Key Lento; Metalldetektor am Meeresboden nutzen. (Kenton pausiert zwischen Kap. 1 und kurz vor Kap. 3.)' },
+        { id: 'c14', num: 14, group: 'B', title: 'Sammelkarten-Sets', target: 15, totalInfo: '15 von 18', step: 1, bigStep: 0, unit: 'Sets', hasCardSetGuide: true, tip: '480 Karten gesamt; du kannst Karten nach dem Fund sicher im Pfandhaus verkaufen, der 100-%-Fortschritt bleibt! Ab 3 Sets: „Finger weg von meinem Deck“.' },
+        { id: 'c15', num: 15, group: 'B', title: 'WAiNK-Standorte gescannt', target: 100, totalInfo: '100 von 108', step: 1, bigStep: 10, unit: 'Orte', tip: 'Wahrzeichen (31), Kuriositäten (35), Skulpturen (23), Peewees Werbetafeln (4), No Flusher Tags (15, ab Kap. 3 nach Cals SMS nach „Dubiose Herkunft“, oft sind nur 10/15 nötig/scannbar). Verknüpft: „Du WAiNKer!“.' },
+        { id: 'c16', num: 16, group: 'B', title: 'Unterwasser-Entdeckungen', target: 33, totalInfo: '33 von 33', step: 1, bigStep: 5, unit: 'Wracks', tip: 'Schiffswracks rund um Kentons Questreihe.' },
+        { id: 'c17', num: 17, group: 'B', title: 'Magazine, Bücher & Comics', target: 30, totalInfo: '30 von 34', step: 1, bigStep: 5, unit: 'Funde', tip: '27 Publikationen + 7 Book Swaps, nur einzigartige zählen.' },
+        { id: 'c18', num: 18, group: 'B', title: 'Meditationsorte', target: 15, totalInfo: '15 von 18 (18 für Platin!)', step: 1, bigStep: 0, unit: 'Orte', tip: 'ACHTUNG: Für 100 % reichen 15, für die Platin-Trophäe „Positive Einstellung“ brauchst du alle 18! 10 Orte, aber Jason & Lucia zählen separat – Partner immer mitnehmen.' },
+        { id: 'c19', num: 19, group: 'B', title: 'Kokain-Flamingos zerstört', target: 100, totalInfo: '100 von 125', step: 1, bigStep: 10, unit: 'Flamingos', tip: 'Pinke Flamingos mit SCHWARZ-WEISSEM Schnabel abschießen (gelb-schwarze sind nur Deko). 25 Stück Puffer!' },
+        { id: 'c20', num: 20, group: 'B', title: 'Einzigartige Playlists', target: 2, totalInfo: '2 von 2', step: 1, bigStep: 0, unit: 'Playlists', tip: 'Zwei Soundtrack-Poster mit der WAiNK-App scannen.' },
+        { id: 'c21', num: 21, group: 'B', title: 'Entdeckte Styles', target: 70, totalInfo: '70 von 79', step: 1, bigStep: 5, unit: 'Styles', tip: '13 Jason-Magazin-Styles, 15 Lucia-Magazin-Styles, 17 Magazin-Tattoos, 34 Luxusuhren.' },
+        { id: 'c22', num: 22, group: 'B', title: 'Einzigartige Rennen gewonnen', target: 30, totalInfo: '30 von 40', step: 1, bigStep: 5, unit: 'Siege', tip: 'Als 1. Platz gewinnen (nicht nur beenden). Ab 20 Siegen: „Cash, nicht Kudos“.' },
+        { id: 'c23', num: 23, group: 'B', title: 'Renn-Herausforderungen Goldmedaillen', target: 10, totalInfo: '10 von 13', step: 1, bigStep: 0, unit: 'Gold', tip: 'Die 3 schwersten einfach weglassen.' },
+        { id: 'c24', num: 24, group: 'B', title: 'Schießstand-Goldmedaillen', target: 42, totalInfo: '42 von 42', step: 1, bigStep: 5, unit: 'Gold', tip: 'Rodgers Ranch & Griffin Shooting Range. Zuerst beim Mitarbeiter den 5-$-Waiver-Pass kaufen. Verknüpft: „Der Scharfschütze“.' },
+        { id: 'c25', num: 25, group: 'B', title: 'Videospiele gestartet', target: 4, totalInfo: '4 von 4', step: 1, bigStep: 0, unit: 'Spiele', tip: '3 an der Konsole zu Hause (nicht in Kap. 2 spielbar) + „Bang For Your Buck“ am Arcade-Automaten. Starten reicht für 100 %, für „Joystickakrobat“ eines komplett durchspielen!' },
+        { id: 'c26', num: 26, group: 'B', title: 'Billard-Gegner besiegt', target: 5, totalInfo: '5 von 7', step: 1, bigStep: 0, unit: 'Gegner', tip: 'Feste Gegner in Bars, Tavernen & Cafés besiegen.' },
+        { id: 'c27', num: 27, group: 'B', title: 'Minigolf-Anlagen gespielt', target: 2, totalInfo: '2 von 3', step: 1, bigStep: 0, unit: 'Anlagen', tip: 'King Gator Adventure Golf, Frontier Adventure Golf, Dino Golf Challenge. Große Golfplätze zählen hier NICHT.' },
+        { id: 'c28', num: 28, group: 'B', title: 'Basketballkörbe getroffen', target: 90, totalInfo: '90 von 100', step: 1, bigStep: 10, unit: 'Körbe', tip: 'An 90 verschiedenen Körben je mindestens 1x treffen (Ball liegt immer daneben).' },
+        { id: 'c29', num: 29, group: 'B', title: 'Top-Fun-Drohnen-Zeitrennen', target: 42, totalInfo: '42 von 42', step: 1, bigStep: 3, unit: 'Trials', tip: '14 Standorte mit je 3 Trials. Erste zwei unter Par schalten das dritte frei (dort reicht jede Zeit). Verknüpft: „Top Fun“.' },
+        { id: 'c30', num: 30, group: 'B', title: 'Stunts abgeschlossen', target: 300, totalInfo: '300 von 397', step: 1, bigStep: 10, unit: 'Stunts', tip: 'Stuntsprünge (130), Unter Brücken (202), Messerflüge (40), Base Jumps (25). Empfehlung: Brücken + Sprünge + Base Jumps sind am schnellsten! Ab 250: „Cunning Stunts“.' },
+        { id: 'c31', num: 31, group: 'B', title: 'Herausforderungen (Challenges)', target: 70, totalInfo: '70 von 80', step: 1, bigStep: 5, unit: 'Challenges', tip: '8 Kategorien à 10 unter Fortschritt > Herausforderungen. 10 schwerste weglassen; bis zum Schluss aufheben, da sich vieles nebenbei erledigt. Ab 50: „Noch eine Sache“.' },
+        { id: 'c32', num: 32, group: 'B', title: 'Brets Jagd-Decks (Target Decks)', target: 15, totalInfo: '15 von 15', step: 1, bigStep: 0, unit: 'Decks', tip: 'Nur mit Jason! Die letzten 3 sind legendäre Tiere. Verknüpft: „Freiwild“.' },
+
+        // Gruppe C: Entdeckungen (3 Punkte)
+        { id: 'c33', num: 33, group: 'C', title: 'Fahrzeuge entdeckt', target: 200, totalInfo: '200 von 277', step: 1, bigStep: 10, unit: 'Fahrzeuge', tip: 'Basis-Modelle (Autos, Boote, Flugzeuge) im Verkehr mit der WAiNK-App scannen. Die 280 Standout-Fahrzeuge zählen NICHT. Ab 100: „Von 0 auf 100“.' },
+        { id: 'c34', num: 34, group: 'C', title: 'Waffen entdeckt', target: 50, totalInfo: '50 von 66', step: 1, bigStep: 5, unit: 'Waffen', tip: 'Standardwaffen (53 Schusswaffen, 9 Nahkampf, 4 Sprengstoff). Einmal kurz aufheben reicht (Gegner-Drops mitnehmen!).' },
+        { id: 'c35', num: 35, group: 'C', title: 'Tierarten untersucht', target: 100, totalInfo: '100 von 255', step: 1, bigStep: 10, unit: 'Tierarten', tip: 'Mit dem Fernglas ins Visier nehmen, kein Jagen nötig. Jede Hunde-/Katzenrasse sowie Fische beim nahen Schwimmen zählen!' }
+      ];
+
+      const CARD_SETS_FAST = [
+        'B.A.M. Backyard Wrestling (12)', 'Delights Dancers (18)', 'Vice City Flamingos (24)',
+        'Liberty City Swingers (24)', 'Los Santos Corkers (24)', 'Vice City Narcos (24)',
+        'Liberty City Penetrators (24)', 'Los Santos Panic (24)', 'Vice City Manatees (24)',
+        'Liberty City Wrath (24)', 'Los Santos Pounders (24)', 'America\'s Next Top Hooker (24)',
+        'Vice City Club de Fútbol (30)', 'Ed Comics Universe (36)', 'Right Wing: America\'s Hero (36)'
+      ];
+
+      const MASTER_OF_NONE_ACTIVITIES = [
+        'Angeln', 'Jagen (als Jason)', 'Golf (9 Löcher reichen)', 'Schießstand',
+        'Billard', 'Basketball (1 Korb)', 'Arcade / Konsole', 'Rennen (1. Platz)', 'Base Jump'
+      ];
+
+      /* ==========================================================================
+         STATIC DATA: ALL 55 PLAYSTATION TROPHIES
+         ========================================================================== */
+      const TROPHIES = [
+        // PLATIN (1)
+        { id: 't1', num: 1, name: 'Vice Got a Price!', orig: '', grade: 'Platin', cat: 'Platin', desc: 'Herzlichen Glückwunsch! Alle anderen 54 Trophäen freigeschaltet. (Wird automatisch aktiviert, sobald 54/54 erreicht sind.)' },
+
+        // STORY (12: 1 Gold, 11 Bronze)
+        { id: 't2', num: 2, name: 'Just Like Paradise', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „Angeltour“ (Kapitel 1) ab.' },
+        { id: 't3', num: 3, name: 'Paradise Lost', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe Kapitel 1 ab.' },
+        { id: 't4', num: 4, name: 'T****n, Ärsche & Drogengeld', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe Kapitel 2 ab.' },
+        { id: 't5', num: 5, name: 'Vice City, Baby!', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe Kapitel 3 ab.' },
+        { id: 't6', num: 6, name: 'Die Welt gehört uns, Ma', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe Kapitel 4 ab.' },
+        { id: 't7', num: 7, name: 'Volles Vertrauen', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „Frühstück to go“ (Kapitel 2) ab.' },
+        { id: 't8', num: 8, name: 'Sprenge die Bank', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „Der Kartellüberfall“ (Kapitel 3) ab.' },
+        { id: 't9', num: 9, name: 'Familienangelegenheiten', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „Kinderspiel“ (Kapitel 4) ab.' },
+        { id: 't10', num: 10, name: 'DWNFALL', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „Headliners“ (Kapitel 4) ab.' },
+        { id: 't11', num: 11, name: 'Hi-Jacked', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „VCIA-Showdown“ (Kapitel 4) ab.' },
+        { id: 't12', num: 12, name: 'Der Schneesturm', orig: '', grade: 'Bronze', cat: 'Story', desc: 'Schließe „Operation: Savage Glory“ (Kapitel 5) ab.' },
+        { id: 't13', num: 13, name: 'Du musst wissen, wann du abspringen musst', orig: '', grade: 'Gold', cat: 'Story', desc: 'Schließe die letzte Story-Mission ab (beliebiges Ende).' },
+
+        // AUTO DURCH 100 % (13: 1 Gold, 5 Silber, 7 Bronze)
+        { id: 't14', num: 14, name: 'A Long Road', orig: '', grade: 'Gold', cat: 'Auto durch 100 %', desc: 'Schließe das Spiel zu 100 % ab (alle 35 Ingame-Checklisten-Punkte).' },
+        { id: 't15', num: 15, name: 'Cunning Stunts', orig: '', grade: 'Silber', cat: 'Auto durch 100 %', desc: 'Schließe 250 Stunts ab (300 nötig für 100 %).' },
+        { id: 't16', num: 16, name: 'Der Scharfschütze', orig: 'The Shootist', grade: 'Silber', cat: 'Auto durch 100 %', desc: 'Goldmedaille in allen 42 Schießstand-Herausforderungen.' },
+        { id: 't17', num: 17, name: 'Finger weg von meinem Deck', orig: 'Don\'t Touch My Deck', grade: 'Silber', cat: 'Auto durch 100 %', desc: 'Komplettiere 3 Sammelkartensätze (15 nötig für 100 %).' },
+        { id: 't18', num: 18, name: 'Du WAiNKer!', orig: 'You WAiNKer!', grade: 'Silber', cat: 'Auto durch 100 %', desc: 'WAiNKe an 100 Orten.' },
+        { id: 't19', num: 19, name: 'Maximale Abhebung', orig: 'Maximum Withdrawal', grade: 'Silber', cat: 'Auto durch 100 %', desc: 'Raube 5 Bank-Tresorräume aus und entkomme (8 nötig für 100 %).' },
+        { id: 't20', num: 20, name: 'Top Fun', orig: '', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Gewinne ein Top-Fun-Drohnenrennen an jedem der 14 Standorte.' },
+        { id: 't21', num: 21, name: 'Cash, nicht Kudos', orig: 'Earn Cash, Not Kudos', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Gewinne 20 verschiedene Rennen (30 nötig für 100 %).' },
+        { id: 't22', num: 22, name: 'Freiwild', orig: 'Fair Game', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Jage ein einzigartiges/legendäres Tier für Bret (15 Jagd-Decks nötig für 100 %).' },
+        { id: 't23', num: 23, name: 'Noch eine Sache', orig: 'One Last Thing', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Schließe 50 Herausforderungen ab (70 nötig für 100 %).' },
+        { id: 't24', num: 24, name: 'Von 0 auf 100', orig: 'Whip It Good', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Entdecke 100 Fahrzeuge per WAiNK (200 nötig für 100 %).' },
+        { id: 't25', num: 25, name: 'Schädlingsbekämpfung', orig: 'Pest Control', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Raube mindestens eine illegale Operation jeder Gang aus (39/39 nötig für 100 %).' },
+        { id: 't26', num: 26, name: 'Kleinvieh macht auch Mist', orig: 'Dime on the Dollar', grade: 'Bronze', cat: 'Auto durch 100 %', desc: 'Verdiene 250.000 $ durch Waschen markierter Scheine über Kontakte.' },
+
+        // PLATIN-EXTRAS (29: 1 Silber, 28 Bronze)
+        // 2A: Nebenstränge & Charaktere (7)
+        { id: 't27', num: 27, name: 'Fremde & Freaks', orig: 'Strangers & Freaks', grade: 'Silber', cat: 'Extra für Platin', extraGroup: '2A', miniCounter: { key: 'strangers', target: 8, label: 'Missionsstränge' }, desc: 'Schließe 8 Missionsstränge für Fremde in Leonida ab. WICHTIG: Bei Kyle McKittrick sein Flugzeug in Mission 1 intakt lassen und bei Yago das Rennen vor „Der Kartellüberfall“ abschließen! (Stränge: Dr. Merle, Freddie, Kirk & Skunk Ape, Kyle McKittrick, Alvans vermisste Touristen, Yago, Papa Audacity, Pilot Pete, Dodos Rising.)' },
+        { id: 't28', num: 28, name: 'Der Weg zur Besserung', orig: 'Road to Rehabilitation', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2A', desc: 'Schließe die letzte Mission für Andy ab.' },
+        { id: 't29', num: 29, name: 'Das war kein Bootsunfall', orig: 'This Was No Boat Accident', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2A', desc: 'Schließe die letzte Mission für Kenton ab.' },
+        { id: 't30', num: 30, name: 'Der letzte Biker', orig: 'The Lone Rider', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2A', desc: 'Schließe die letzte Mission für Billy ab.' },
+        { id: 't31', num: 31, name: 'Angebot & Nachfrage', orig: 'Supply & Demand', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2A', desc: 'Schließe die letzte Mission für Randy ab.' },
+        { id: 't32', num: 32, name: 'Spin On This!', orig: '', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2A', miniCounter: { key: 'catlabs', target: 20, label: 'Katzenlabore (Jason)' }, desc: 'Schließe die letzte Mission für Tyrone ab. WICHTIG: Alle 20 Katzenlabore (Kitty Litter Drogenpakete) exklusiv mit Jason einsammeln, um die finale Mission freizuschalten!' },
+        { id: 't33', num: 33, name: 'Aalflüsterer', orig: 'Baited My Tackle', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2A', desc: 'Schlage Cal in einer Angelherausforderung.' },
+
+        // 2B: Erweiterte Aktivitäten & Welt (4)
+        { id: 't34', num: 34, name: 'Positive Einstellung', orig: 'Positive Mental Attitude', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2B', miniCounter: { key: 'meditations', target: 18, label: 'Meditationen' }, desc: 'Meditiere an ALLEN 18 Meditationsorten in Leonida (für 100 % reichen 15, hier brauchst du alle 18! Jason & Lucia zählen separat pro Spot; Balkon-Meditation in Kap. 1 sicherheitshalber mitnehmen).' },
+        { id: 't35', num: 35, name: 'Von allem etwas', orig: 'Master of None', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2B', hasActivitySublist: true, desc: 'Versuche dich an jeder der 9 Aktivitäten mindestens einmal.' },
+        { id: 't36', num: 36, name: 'Joystickakrobat', orig: 'Stick Fiddler', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2B', desc: 'Schließe ein Videospiel KOMPLETT ab (für 100 % reicht das Starten von 4 Spielen; Tipp: „Bang For Your Buck“ am Arcade-Automaten ist am leichtesten).' },
+        { id: 't37', num: 37, name: 'Der Goodtime State', orig: 'The Goodtime State', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2B', desc: 'Erkunde ganz Leonida und decke die gesamte Karte auf.' },
+
+        // 2C: Kampf, Raub & Partner-Aktionen (7)
+        { id: 't38', num: 38, name: 'Hot Together', orig: '', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Werde gemeinsam mit deinem Partner ein 4-Sterne-Fahndungslevel los und verlasse den roten Suchbereich vollständig.' },
+        { id: 't39', num: 39, name: 'Frustshoppen', orig: 'Retail Therapy', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Raube mit deinem Partner 3 Geschäfte direkt hintereinander aus, ohne dazwischen den Fahndungslevel zu verlieren.' },
+        { id: 't40', num: 40, name: 'Revolverheld', orig: 'Gunslinger', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Erledige 5 Gegner während einer einzigen Aktivierung des Fokusmodus (Combat Focus).' },
+        { id: 't41', num: 41, name: 'Diebische Elster', orig: 'Sneakthief', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Raube ein Juweliergeschäft aus, ohne entdeckt zu werden.' },
+        { id: 't42', num: 42, name: 'Eine klassische Blitzaktion', orig: 'A Classic Blitz Play', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Raube einen gepanzerten Geldtransporter aus und entkomme.' },
+        { id: 't43', num: 43, name: 'Strike', orig: 'Ten Pin', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Fahre ein Motorrad oder Fahrrad in einer belebten Gegend (z. B. Ocean Beach) und tritt innerhalb von 60 Sekunden 10 Passanten per Nahkampf-Drive-by (Viereck-Taste) um.' },
+        { id: 't44', num: 44, name: 'Taten sagen mehr als Worte', orig: 'Actions Speak Louder', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2C', desc: 'Sammle 500 Aktionen/Entscheidungen, die dein Kriminalprofil (Criminal Profile) beeinflussen. Tipp: Profil-Benachrichtigungen unter Einstellungen > UI einschalten; „Irredeemable“ vermeiden.' },
+
+        // 2D: Geheime, Easter-Egg- & Geld-Trophäen (11)
+        { id: 't45', num: 45, name: 'Catch Me If You Can', orig: '', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Außerplanmäßiger Abflug am VCIA (Flughafen): Alle Waffen (inkl. Seitenwaffe vor der Kontrolle) ablegen, durch die Sicherheitskontrolle im Central Terminal zu den Gates gehen, ein Passagierflugzeug klauen und abheben.' },
+        { id: 't46', num: 46, name: 'Panzer-Challenge', orig: 'Challenging Tank', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Über die Erdrampe an der Südost-Ecke in die Mile Zero Air Station (Goose Key) springen, einen der unverschlossenen Hauners Rhino Panzer klauen und darin fahren/überleben.' },
+        { id: 't47', num: 47, name: 'Am Anfang …', orig: 'In The Beginning...', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Fahre zur Ocean View Rooftop Bar am Ocean Beach, nimm den Aufzug nach oben, bestelle einen Cocktail und trinke ihn.' },
+        { id: 't48', num: 48, name: 'Capital Offense', orig: '', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Ab Kapitel 3 (mit Key Cloner): Gehe in den Showroom „Sunrise Premium Autos“, steige in den Bravado Banshee und brettere geradeaus durch die Schaufensterscheibe nach draußen.' },
+        { id: 't49', num: 49, name: 'Lass uns bowlen gehen', orig: 'Let\'s Go Bowling', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Plündere alle 3 Wertgegenstände in der Gang-Operation „Kingpin Bowling“ (Kolt & Associates, Port Gellhorn) und entkomme: 1) Crowex Octane \'Orca Luxusuhr (Büro Südost), 2) Gutterball Moreland 850 Schrotflinte (Billardtisch Ost), 3) Safe im „Staff Only“-Bereich (Safe-Code: 0300).' },
+        { id: 't50', num: 50, name: 'Persönliche Bestleistung', orig: 'Personal Best', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Bringe Jason und Lucia gleichzeitig auf Stärke-Level 4 (ab Kapitel 2 nach „Kaffeepause“ gemeinsam trainieren).' },
+        { id: 't51', num: 51, name: 'Weil\'s dumm gelaufen ist', orig: 'Bad Luck, I Guess', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Nach „Kreditwürdigkeit“ (Kapitel 3) als Lucia ALLEIN (ohne Jason) den Kreditladen aus dem Prolog in Little Cuba erneut ausrauben und der Polizei ZU FUSS entkommen.' },
+        { id: 't52', num: 52, name: 'Die Wahrheit ist da draußen', orig: 'The Truth Is Out There', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'UFO-Easter-Egg: Allein nach 2:00 Uhr nachts auf der Straße nordwestlich des Starlet Motel (Kelly County) nach einem blinkenden Auto am Straßenrand suchen (ggf. weg- und wieder hinfahren). Dem Pfad in den Wald zum blauen Licht folgen, der Frau helfen und ihr Auto holen.' },
+        { id: 't53', num: 53, name: 'Gönn dir', orig: 'Treat Yo Self', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Gib insgesamt 100.000 $ in Geschäften aus.' },
+        { id: 't54', num: 54, name: 'Little Boxes', orig: '', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Kaufe alle Garagen-Immobilien in ganz Leonida.' },
+        { id: 't55', num: 55, name: 'Kommt sofort, Bro', orig: 'On the Spot', grade: 'Bronze', cat: 'Extra für Platin', extraGroup: '2D', desc: 'Registriere 10 Fahrzeuge in der Scooter-Bros-App.' }
+      ];
+
+      /* ==========================================================================
+         STATE MANAGEMENT
+         ========================================================================== */
+      function createDefaultState() {
+        const ingame = {};
+        INGAME_ITEMS.forEach(item => { ingame[item.id] = 0; });
+        const trophies = {};
+        TROPHIES.forEach(t => { trophies[t.id] = false; });
+        return {
+          ingame,
+          trophies,
+          mini: { strangers: 0, catlabs: 0, meditations: 0 },
+          activities: MASTER_OF_NONE_ACTIVITIES.map(() => false)
+        };
+      }
+
+      let state = loadState();
+      let currentTab = 'ingame';
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let openPanels = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            ingame: Object.assign(def.ingame, parsed.ingame || {}),
+            trophies: Object.assign(def.trophies, parsed.trophies || {}),
+            mini: Object.assign(def.mini, parsed.mini || {}),
+            activities: Array.isArray(parsed.activities) && parsed.activities.length === MASTER_OF_NONE_ACTIVITIES.length
+              ? parsed.activities
+              : def.activities
+          };
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Speichern im Browser fehlgeschlagen.');
+        }
+      }
+
+      /* ==========================================================================
+         SMART AUTO-CHECK ENGINE
+         ========================================================================== */
+      function unlockTrophyAuto(trophyId) {
+        if (!state.trophies[trophyId]) {
+          state.trophies[trophyId] = true;
+          const t = TROPHIES.find(x => x.id === trophyId);
+          if (t) {
+            showToast(`Trophäe automatisch abgehakt: ${t.name}!`);
+          }
+        }
+      }
+
+      function evaluateAutoRules() {
+        const ig = state.ingame;
+
+        // 1. Hauptstory (91) -> alle 12 Story-Trophäen
+        if (ig.c1 >= 91) {
+          const storyIds = ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 't12', 't13'];
+          let newlyUnlocked = 0;
+          storyIds.forEach(id => {
+            if (!state.trophies[id]) {
+              state.trophies[id] = true;
+              newlyUnlocked++;
+            }
+          });
+          if (newlyUnlocked > 0) {
+            showToast(`Alle ${newlyUnlocked} fehlenden Story-Trophäen automatisch abgehakt!`);
+          }
+        }
+
+        // 2. Einzelne 100-%-Schwellenwerte
+        if (ig.c3 >= 39) unlockTrophyAuto('t25');       // Schädlingsbekämpfung
+        if (ig.c10 >= 250000) unlockTrophyAuto('t26');  // Kleinvieh macht auch Mist
+        if (ig.c11 >= 5) unlockTrophyAuto('t19');       // Maximale Abhebung
+        if (ig.c14 >= 3) unlockTrophyAuto('t17');       // Finger weg von meinem Deck
+        if (ig.c15 >= 100) unlockTrophyAuto('t18');     // Du WAiNKer!
+        if (ig.c22 >= 20) unlockTrophyAuto('t21');      // Cash, nicht Kudos
+        if (ig.c24 >= 42) unlockTrophyAuto('t16');      // Der Scharfschütze
+        if (ig.c29 >= 42) unlockTrophyAuto('t20');      // Top Fun
+        if (ig.c30 >= 250) unlockTrophyAuto('t15');     // Cunning Stunts
+        if (ig.c31 >= 50) unlockTrophyAuto('t23');      // Noch eine Sache
+        if (ig.c32 >= 13) unlockTrophyAuto('t22');      // Freiwild
+        if (ig.c33 >= 100) unlockTrophyAuto('t24');     // Von 0 auf 100
+
+        // 3. Reverse Sync: 18/18 Meditationen -> c18 auf 15/15 & t34 abgehakt
+        if (state.mini.meditations >= 18) {
+          if (state.ingame.c18 < 15) {
+            state.ingame.c18 = 15;
+            showToast('100-%-Punkt „Meditationsorte“ automatisch auf 15/15 gesetzt!');
+          }
+          unlockTrophyAuto('t34');
+        }
+
+        // 4. Mini-Counter für Platin-Extras
+        if (state.mini.strangers >= 8) unlockTrophyAuto('t27');
+        if (state.mini.catlabs >= 20) unlockTrophyAuto('t32');
+
+        // 5. Sub-Checkliste „Von allem etwas“ (9 Aktivitäten)
+        if (state.activities.every(Boolean)) {
+          unlockTrophyAuto('t35');
+        }
+
+        // 6. Alle 35/35 Ingame 100 % -> „A Long Road“
+        const completedIngame = INGAME_ITEMS.filter(item => state.ingame[item.id] >= item.target).length;
+        if (completedIngame === 35) {
+          unlockTrophyAuto('t14');
+        }
+
+        // 7. Platin-Trophäe (alle 54 anderen Trophäen)
+        const nonPlatinCount = TROPHIES.filter(t => t.id !== 't1' && state.trophies[t.id]).length;
+        if (nonPlatinCount === 54 && !state.trophies.t1) {
+          state.trophies.t1 = true;
+          showToast('PLATIN FREIGESCHALTET: Vice Got a Price!');
+        } else if (nonPlatinCount < 54 && state.trophies.t1) {
+          state.trophies.t1 = false;
+        }
+      }
+
+      /* ==========================================================================
+         HELPERS & TOAST
+         ========================================================================== */
+      function formatNumber(num, isCurrency) {
+        const formatted = Number(num).toLocaleString('de-DE');
+        return isCurrency ? `${formatted} $` : formatted;
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>${escapeHtml(message)}</span>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3400);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function matchesSearch(text) {
+        if (!searchQuery.trim()) return true;
+        return text.toLowerCase().includes(searchQuery.trim().toLowerCase());
+      }
+
+      function matchesFilter(isDone) {
+        if (currentFilter === 'open') return !isDone;
+        if (currentFilter === 'done') return isDone;
+        return true;
+      }
+
+      /* ==========================================================================
+         HEADER & COUNTS UPDATE
+         ========================================================================== */
+      function updateHeaderStats() {
+        const nonPlatinDone = TROPHIES.filter(t => t.id !== 't1' && state.trophies[t.id]).length;
+        const platinPct = Math.round((nonPlatinDone / 54) * 100);
+        document.getElementById('platinStatsText').textContent = `${nonPlatinDone} / 54 Trophäen (${platinPct} %)`;
+        document.getElementById('platinProgressBar').style.width = `${platinPct}%`;
+
+        const platinBadge = document.getElementById('platinumBadge');
+        if (nonPlatinDone === 54) {
+          platinBadge.classList.add('unlocked');
+        } else {
+          platinBadge.classList.remove('unlocked');
+        }
+
+        const ingameDone = INGAME_ITEMS.filter(item => state.ingame[item.id] >= item.target).length;
+        const ingamePct = Math.round((ingameDone / 35) * 100);
+        document.getElementById('ingameStatsText').textContent = `${ingameDone} / 35 Punkte (${ingamePct} %)`;
+        document.getElementById('ingameProgressBar').style.width = `${ingamePct}%`;
+
+        const extrasDone = TROPHIES.filter(t => t.cat === 'Extra für Platin' && state.trophies[t.id]).length;
+        const allDone = TROPHIES.filter(t => state.trophies[t.id]).length;
+
+        document.getElementById('tabCountIngame').textContent = `${ingameDone}/35`;
+        document.getElementById('tabCountExtras').textContent = `${extrasDone}/29`;
+        document.getElementById('tabCountAll').textContent = `${allDone}/55`;
+      }
+
+      /* ==========================================================================
+         RENDER FUNCTIONS
+         ========================================================================== */
+      function render() {
+        updateHeaderStats();
+        const content = document.getElementById('appContent');
+        const controlsBar = document.getElementById('controlsBar');
+
+        if (currentTab === 'roadmap') {
+          controlsBar.style.display = 'none';
+          content.innerHTML = renderRoadmapTab();
+          return;
+        }
+
+        controlsBar.style.display = 'flex';
+        if (currentTab === 'ingame') {
+          content.innerHTML = renderIngameTab();
+        } else if (currentTab === 'extras') {
+          content.innerHTML = renderExtrasTab();
+        } else if (currentTab === 'all') {
+          content.innerHTML = renderAllTrophiesTab();
+        }
+      }
+
+      function renderIngameTab() {
+        const groups = [
+          { key: 'A', title: 'Gruppe A: Story & Aufgaben', sub: '12 Punkte · 77 % Ingame-Gewichtung' },
+          { key: 'B', title: 'Gruppe B: Erkundung & Aktivitäten', sub: '20 Punkte · 20 % Ingame-Gewichtung' },
+          { key: 'C', title: 'Gruppe C: Entdeckungen', sub: '3 Punkte · 3 % Ingame-Gewichtung' }
+        ];
+
+        let html = '';
+        let totalShown = 0;
+
+        groups.forEach(g => {
+          const items = INGAME_ITEMS.filter(item => {
+            if (item.group !== g.key) return false;
+            const isDone = state.ingame[item.id] >= item.target;
+            const textBlob = `${item.num} ${item.title} ${item.totalInfo} ${item.tip}`;
+            return matchesFilter(isDone) && matchesSearch(textBlob);
+          });
+
+          if (items.length === 0) return;
+          totalShown += items.length;
+
+          const groupTotal = INGAME_ITEMS.filter(x => x.group === g.key).length;
+          const groupDone = INGAME_ITEMS.filter(x => x.group === g.key && state.ingame[x.id] >= x.target).length;
+
+          html += `
+            <section class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">${g.title}</h2>
+                <span class="section-badge">${groupDone} / ${groupTotal} erledigt · ${g.sub}</span>
+              </div>
+              <div class="card-list">
+                ${items.map(renderIngameCard).join('')}
+              </div>
+            </section>
+          `;
+        });
+
+        if (totalShown === 0) {
+          return `<div class="empty-state">Keine 100-%-Einträge für diesen Filter / Suchbegriff gefunden.</div>`;
+        }
+        return html;
+      }
+
+      function renderIngameCard(item) {
+        const val = state.ingame[item.id] || 0;
+        const isDone = val >= item.target;
+        const pct = Math.min(100, Math.round((val / item.target) * 100));
+        const bigStepBtn = item.bigStep
+          ? `<button class="cnt-btn" data-action="inc" data-id="${item.id}" data-delta="${item.bigStep}">+${formatNumber(item.bigStep, false)}</button>`
+          : '';
+
+        let extraHtml = '';
+        if (item.hasCardSetGuide) {
+          const isOpen = !!openPanels['cardsets'];
+          extraHtml = `
+            <button class="details-toggle" data-toggle-panel="cardsets">
+              ${isOpen ? '▲' : '▼'} Empfehlung: 15 schnellste Sets & 3 Skip-Sets anzeigen
+            </button>
+            <div class="details-panel ${isOpen ? 'open' : ''}">
+              <strong>Empfohlene 15 schnellste Sammelkarten-Sets:</strong>
+              <ul class="set-list">
+                ${CARD_SETS_FAST.map(s => `<li>• ${escapeHtml(s)}</li>`).join('')}
+              </ul>
+              <div class="skip-box">
+                <strong>3 empfohlene Skip-Sets (weglassen):</strong> Jack of Hearts Dancers, Nine1Nine Dancers, The Legends of Ratface
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="item-card ${isDone ? 'completed' : ''}">
+            <div class="item-main">
+              <button class="check-btn ${isDone ? 'checked' : ''}" data-action="toggle-ingame" data-id="${item.id}" aria-label="Abhaken">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <div class="item-body">
+                <div class="item-top-row">
+                  <span class="item-num">#${item.num}</span>
+                  <span class="item-title">${escapeHtml(item.title)}</span>
+                  <span class="tag tag-auto">${escapeHtml(item.totalInfo)}</span>
+                </div>
+                <p class="item-desc">${escapeHtml(item.tip)}</p>
+
+                <div class="counter-row">
+                  <div class="counter-controls">
+                    <button class="cnt-btn" data-action="inc" data-id="${item.id}" data-delta="-${item.step}">-${formatNumber(item.step, false)}</button>
+                    <input type="number" class="cnt-input" data-action="input-ingame" data-id="${item.id}" value="${val}" min="0" max="${item.target}">
+                    <button class="cnt-btn" data-action="inc" data-id="${item.id}" data-delta="${item.step}">+${formatNumber(item.step, false)}</button>
+                    ${bigStepBtn}
+                  </div>
+                  <span class="cnt-target">/ ${formatNumber(item.target, item.isCurrency)}</span>
+                  <div class="mini-bar-wrap">
+                    <div class="mini-bar-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                ${extraHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderExtrasTab() {
+        const groups = [
+          { key: '2A', title: '2A · Nebenstränge & Charaktere (7 Trophäen)' },
+          { key: '2B', title: '2B · Erweiterte Aktivitäten & Welt (4 Trophäen)' },
+          { key: '2C', title: '2C · Kampf, Raub & Partner-Aktionen (7 Trophäen)' },
+          { key: '2D', title: '2D · Geheime, Easter-Egg- & Geld-Trophäen (11 Trophäen)' }
+        ];
+
+        let html = '';
+        let totalShown = 0;
+
+        groups.forEach(g => {
+          const list = TROPHIES.filter(t => {
+            if (t.extraGroup !== g.key) return false;
+            const isDone = !!state.trophies[t.id];
+            const blob = `${t.name} ${t.orig} ${t.desc} ${t.grade}`;
+            return matchesFilter(isDone) && matchesSearch(blob);
+          });
+
+          if (list.length === 0) return;
+          totalShown += list.length;
+
+          const gAll = TROPHIES.filter(t => t.extraGroup === g.key);
+          const gDone = gAll.filter(t => state.trophies[t.id]).length;
+
+          html += `
+            <section class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">${g.title}</h2>
+                <span class="section-badge">${gDone} / ${gAll.length} erledigt</span>
+              </div>
+              <div class="card-list">
+                ${list.map(t => renderTrophyCard(t, true)).join('')}
+              </div>
+            </section>
+          `;
+        });
+
+        if (totalShown === 0) {
+          return `<div class="empty-state">Keine Platin-Extras für diesen Filter / Suchbegriff gefunden.</div>`;
+        }
+        return html;
+      }
+
+      function renderAllTrophiesTab() {
+        const list = TROPHIES.filter(t => {
+          const isDone = !!state.trophies[t.id];
+          const blob = `${t.num} ${t.name} ${t.orig} ${t.desc} ${t.grade} ${t.cat}`;
+          return matchesFilter(isDone) && matchesSearch(blob);
+        });
+
+        if (list.length === 0) {
+          return `<div class="empty-state">Keine Trophäen für diesen Filter / Suchbegriff gefunden.</div>`;
+        }
+
+        return `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Komplette PS5-Trophäenliste (1 Platin · 2 Gold · 6 Silber · 46 Bronze)</h2>
+              <span class="section-badge">${list.length} angezeigt</span>
+            </div>
+            <div class="card-list">
+              ${list.map(t => renderTrophyCard(t, false)).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderTrophyCard(t, showInteractiveExtras) {
+        const isDone = !!state.trophies[t.id];
+        const gradeClass = t.grade === 'Platin' ? 'tag-platin'
+          : t.grade === 'Gold' ? 'tag-gold'
+          : t.grade === 'Silber' ? 'tag-silver' : 'tag-bronze';
+
+        const catClass = t.cat === 'Story' ? 'tag-story'
+          : t.cat === 'Auto durch 100 %' ? 'tag-auto'
+          : t.cat === 'Extra für Platin' ? 'tag-extra' : 'tag-platin';
+
+        let extraControls = '';
+
+        // Mini-Counter (Fremde & Freaks, Katzenlabore, Meditationen)
+        if (t.miniCounter) {
+          const mc = t.miniCounter;
+          const val = state.mini[mc.key] || 0;
+          const pct = Math.min(100, Math.round((val / mc.target) * 100));
+          extraControls += `
+            <div class="counter-row">
+              <div class="counter-controls">
+                <button class="cnt-btn" data-action="mini-inc" data-key="${mc.key}" data-max="${mc.target}" data-delta="-1">-1</button>
+                <input type="number" class="cnt-input" data-action="mini-input" data-key="${mc.key}" data-max="${mc.target}" value="${val}" min="0" max="${mc.target}">
+                <button class="cnt-btn" data-action="mini-inc" data-key="${mc.key}" data-max="${mc.target}" data-delta="1">+1</button>
+              </div>
+              <span class="cnt-target">/ ${mc.target} ${escapeHtml(mc.label)}</span>
+              <div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }
+
+        // Sub-Checklist for "Von allem etwas"
+        if (t.hasActivitySublist) {
+          const isOpen = !!openPanels['activities'] || showInteractiveExtras;
+          const doneCnt = state.activities.filter(Boolean).length;
+          extraControls += `
+            <button class="details-toggle" data-toggle-panel="activities">
+              ${isOpen ? '▲' : '▼'} 9 Aktivitäten-Checkliste (${doneCnt}/9 erledigt)
+            </button>
+            <div class="details-panel ${isOpen ? 'open' : ''}">
+              <div class="sub-grid">
+                ${MASTER_OF_NONE_ACTIVITIES.map((act, idx) => `
+                  <div class="sub-check-item ${state.activities[idx] ? 'done' : ''}" data-action="toggle-activity" data-idx="${idx}">
+                    <span>${state.activities[idx] ? '✅' : '⬜'}</span>
+                    <span>${escapeHtml(act)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        const isPlatin = t.id === 't1';
+        return `
+          <article class="item-card ${isDone ? 'completed' : ''}">
+            <div class="item-main">
+              <button class="check-btn ${isDone ? 'checked' : ''}" data-action="toggle-trophy" data-id="${t.id}" ${isPlatin ? 'disabled title="Wird automatisch bei 54/54 freigeschaltet"' : ''} aria-label="Trophäe abhaken">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <div class="item-body">
+                <div class="item-top-row">
+                  <span class="item-num">#${t.num}</span>
+                  <span class="item-title">${escapeHtml(t.name)}</span>
+                  ${t.orig ? `<span class="item-orig">(${escapeHtml(t.orig)})</span>` : ''}
+                  <span class="tag ${gradeClass}">${t.grade}</span>
+                  ${!isPlatin ? `<span class="tag ${catClass}">${t.cat}</span>` : ''}
+                </div>
+                <p class="item-desc">${escapeHtml(t.desc)}</p>
+                ${extraControls}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderRoadmapTab() {
+        return `
+          <div class="roadmap-grid">
+            <div class="info-card highlight-box-gold">
+              <h3>4 Goldene Einstellungen & Gewohnheiten</h3>
+              <ol>
+                <li><strong>Keine Cheats aktivieren:</strong> Cheats sperren Trophäen und das Speichern für die aktuelle Sitzung!</li>
+                <li><strong>Manuelle Speicherstände vor jedem Kapitelwechsel:</strong> Es gibt keine Missionswiederholung oder Kapitelauswahl – ein Backup-Save pro Kapitel schützt dich vor Bugs oder verpassten Details.</li>
+                <li><strong>Einstellungen &gt; UI:</strong> Aktiviere unbedingt <em>Fortschritts-</em>, <em>Sammelobjekt-</em> und <em>Kriminalprofil-Benachrichtigungen</em>, damit du immer direktes Feedback bekommst.</li>
+                <li><strong>Einstellungen &gt; Barrierefreiheit:</strong> Schalte <em>„Vereinfachte Minispiele“</em> ein – macht Workouts und Button-Mashing deutlich entspannter und sperrt <strong>keine</strong> Trophäen!</li>
+              </ol>
+            </div>
+
+            <div class="info-card highlight-box-cyan">
+              <h3>Empfohlene 3-Phasen-Roadmap</h3>
+              <ol>
+                <li><strong>Phase 1 – Story & frühe Vorsichtsmaßnahmen:</strong> Spiele die 91 Hauptmissionen entspannt durch. Achte unterwegs nur auf drei Dinge: Lass bei <em>Kyle McKittrick</em> (Fremde & Freaks) sein Flugzeug in Mission 1 intakt, schließe <em>Yagos</em> Rennen vor „Der Kartellüberfall“ ab und nimm die Balkon-Meditation in Kapitel 1 sicherheitshalber mit. Scanne nebenbei immer wieder neue Fahrzeuge mit WAiNK und hebe Gegner-Waffen kurz auf.</li>
+                <li><strong>Phase 2 – Ingame 100 % effizient abarbeiten:</strong> Nach den Credits wird die Ingame-100-%-Liste freigeschaltet. Arbeite dich am besten Gebietsweise vor: Verbinde <em>Bandenoperationen, Banküberfälle, Smash 'n' Grabs, Ladenüberfälle, Flamingos, Basketballkörbe und WAiNK-Standorte</em>. Hebe dir die <em>70 Herausforderungen</em> bis zum Schluss auf – der Großteil erledigt sich nebenbei.</li>
+                <li><strong>Phase 3 – Platin-Extras aufräumen:</strong> Wechsel in den Tab <em>„Platin-Extras“</em> und hake die verbleibenden 29 Trophäen ab (u. a. die letzten 3 Meditationen für 18/18, alle 20 Katzenlabore mit Jason für <em>Spin On This!</em>, 1 komplettes Videospiel für <em>Joystickakrobat</em> sowie die geheimen Easter-Egg-Trophäen).</li>
+              </ol>
+            </div>
+
+            <div class="info-card highlight-box-pink">
+              <h3>Das brauchst du NICHT für Platin (Zeit sparen!)</h3>
+              <ul>
+                <li><strong>Goldene / einzigartige Spezialwaffen:</strong> Nicht nötig für 100 % oder Platin.</li>
+                <li><strong>Verpassbare Kosmetik-Items aus Kapitel 1:</strong> Dinge wie Zigarren oder Andys Jacke sind rein optional.</li>
+                <li><strong>Alle 280 Standout-Fahrzeuge:</strong> Zählen nicht für die 200 entdeckten Basis-Fahrzeuge.</li>
+                <li><strong>Über die 100-%-Grenze hinaus sammeln:</strong> Du brauchst nur <strong>15 von 18</strong> Sammelkarten-Sets, <strong>100 von 125</strong> Kokain-Flamingos, <strong>300 von 397</strong> Stunts, <strong>70 von 80</strong> Herausforderungen, <strong>10 von 13</strong> Renn-Goldmedaillen und <strong>90 von 100</strong> Basketballkörben.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==========================================================================
+         EVENT DELEGATION & INTERACTIONS
+         ========================================================================== */
+      document.getElementById('appContent').addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action], [data-toggle-panel]');
+        if (!target) return;
+
+        if (target.dataset.togglePanel) {
+          const key = target.dataset.togglePanel;
+          openPanels[key] = !openPanels[key];
+          render();
+          return;
+        }
+
+        const action = target.dataset.action;
+
+        if (action === 'toggle-ingame') {
+          const id = target.dataset.id;
+          const item = INGAME_ITEMS.find(x => x.id === id);
+          if (!item) return;
+          state.ingame[id] = state.ingame[id] >= item.target ? 0 : item.target;
+          evaluateAutoRules();
+          saveState();
+          render();
+        } else if (action === 'inc') {
+          const id = target.dataset.id;
+          const delta = Number(target.dataset.delta);
+          const item = INGAME_ITEMS.find(x => x.id === id);
+          if (!item) return;
+          const next = Math.max(0, Math.min(item.target, (state.ingame[id] || 0) + delta));
+          state.ingame[id] = next;
+          evaluateAutoRules();
+          saveState();
+          render();
+        } else if (action === 'toggle-trophy') {
+          const id = target.dataset.id;
+          if (id === 't1') return;
+          state.trophies[id] = !state.trophies[id];
+          evaluateAutoRules();
+          saveState();
+          render();
+        } else if (action === 'mini-inc') {
+          const key = target.dataset.key;
+          const max = Number(target.dataset.max);
+          const delta = Number(target.dataset.delta);
+          state.mini[key] = Math.max(0, Math.min(max, (state.mini[key] || 0) + delta));
+          evaluateAutoRules();
+          saveState();
+          render();
+        } else if (action === 'toggle-activity') {
+          const idx = Number(target.dataset.idx);
+          state.activities[idx] = !state.activities[idx];
+          evaluateAutoRules();
+          saveState();
+          render();
+        }
+      });
+
+      document.getElementById('appContent').addEventListener('change', (e) => {
+        const target = e.target;
+        const action = target.dataset.action;
+        if (action === 'input-ingame') {
+          const id = target.dataset.id;
+          const item = INGAME_ITEMS.find(x => x.id === id);
+          if (!item) return;
+          const val = Math.max(0, Math.min(item.target, parseInt(target.value, 10) || 0));
+          state.ingame[id] = val;
+          evaluateAutoRules();
+          saveState();
+          render();
+        } else if (action === 'mini-input') {
+          const key = target.dataset.key;
+          const max = Number(target.dataset.max);
+          const val = Math.max(0, Math.min(max, parseInt(target.value, 10) || 0));
+          state.mini[key] = val;
+          evaluateAutoRules();
+          saveState();
+          render();
+        }
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      // Filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      // Search
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      // Quick Story Complete
+      document.getElementById('btnStoryComplete').addEventListener('click', () => {
+        state.ingame.c1 = 91;
+        evaluateAutoRules();
+        saveState();
+        render();
+      });
+
+      // Backup Modal
+      const backupModal = document.getElementById('backupModal');
+      const jsonArea = document.getElementById('jsonArea');
+
+      document.getElementById('btnBackup').addEventListener('click', () => {
+        jsonArea.value = JSON.stringify(state);
+        backupModal.classList.add('open');
+      });
+
+      document.getElementById('btnCloseBackup').addEventListener('click', () => {
+        backupModal.classList.remove('open');
+      });
+
+      document.getElementById('btnCopyJson').addEventListener('click', () => {
+        jsonArea.select();
+        jsonArea.setSelectionRange(0, 999999);
+        try {
+          document.execCommand('copy');
+          showToast('Backup-Code in die Zwischenablage kopiert!');
+        } catch (err) {
+          showToast('Bitte markiere den Text und kopiere ihn manuell.');
+        }
+      });
+
+      document.getElementById('btnImportJson').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(jsonArea.value.trim());
+          if (!parsed || typeof parsed !== 'object' || !parsed.ingame || !parsed.trophies) {
+            showToast('Ungültiges Backup-Format.');
+            return;
+          }
+          const def = createDefaultState();
+          state = {
+            ingame: Object.assign(def.ingame, parsed.ingame),
+            trophies: Object.assign(def.trophies, parsed.trophies),
+            mini: Object.assign(def.mini, parsed.mini || {}),
+            activities: Array.isArray(parsed.activities) && parsed.activities.length === MASTER_OF_NONE_ACTIVITIES.length
+              ? parsed.activities
+              : def.activities
+          };
+          evaluateAutoRules();
+          saveState();
+          render();
+          backupModal.classList.remove('open');
+          showToast('Fortschritt erfolgreich importiert!');
+        } catch (err) {
+          showToast('Fehler beim Lesen des JSON-Codes.');
+        }
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('btnReset').addEventListener('click', () => {
+        resetModal.classList.add('open');
+      });
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        resetModal.classList.remove('open');
+      });
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        render();
+        resetModal.classList.remove('open');
+        showToast('Fortschritt wurde komplett zurückgesetzt.');
+      });
+
+      // Initial Render
+      evaluateAutoRules();
+      render();
+    })();
+  </script>
+</body>
+</html>
